@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Girlfriend Day, My Love!</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #ffe6ea 0%, #ffc3a0 100%);
+            overflow-x: hidden;
+            color: #4a4a4a;
+            position: relative;
+        }
+
+        .card-container {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 30px 25px;
+            border-radius: 24px;
+            box-shadow: 0 15px 35px rgba(255, 105, 135, 0.25);
+            text-align: center;
+            width: 90%;
+            max-width: 450px;
+            position: relative;
+            z-index: 10;
+            backdrop-filter: blur(5px);
+            border: 2px solid #ffffff;
+        }
+
+        .gif-box {
+            width: 100%;
+            height: 200px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 20px;
+            border-radius: 16px;
+            overflow: hidden;
+        }
+
+        .gif-box img {
+            max-height: 100%;
+            max-width: 100%;
+            object-fit: contain;
+            border-radius: 16px;
+        }
+
+        .title-text {
+            font-family: 'Fredoka One', cursive;
+            font-size: 24px;
+            color: #ff4757;
+            margin-bottom: 15px;
+            line-height: 1.3;
+        }
+
+        .sub-text {
+            font-size: 15px;
+            color: #ff6b81;
+            margin-bottom: 20px;
+            font-weight: 500;
+            line-height: 1.6;
+        }
+
+        .closing-love-text {
+            font-family: 'Fredoka One', cursive;
+            font-size: 28px;
+            color: #ff4757;
+            margin: 15px 0;
+            animation: heartBeat 1.5s infinite;
+        }
+
+        @keyframes heartBeat {
+            0% { transform: scale(1); }
+            14% { transform: scale(1.1); }
+            28% { transform: scale(1); }
+            42% { transform: scale(1.1); }
+            70% { transform: scale(1); }
+        }
+
+        .button-group {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+            min-height: 50px;
+            position: relative;
+            margin-top: 10px;
+        }
+
+        .btn {
+            padding: 12px 28px;
+            font-size: 16px;
+            font-weight: 700;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .btn:hover { transform: scale(1.08); }
+
+        .btn-yes {
+            background: linear-gradient(45deg, #ff4757, #ff6b81);
+            color: white;
+            box-shadow: 0 5px 15px rgba(255, 71, 87, 0.4);
+        }
+
+        .btn-no {
+            background-color: #f1f2f6;
+            color: #747d8c;
+            position: relative;
+            z-index: 50;
+        }
+
+        .btn-next {
+            background: linear-gradient(45deg, #ff4757, #ff6b81);
+            color: white;
+            font-size: 16px;
+            padding: 12px 30px;
+            animation: pulse 1.8s infinite;
+        }
+
+        .btn-restart {
+            background-color: #f1f2f6;
+            color: #ff4757;
+            font-size: 14px;
+            padding: 10px 22px;
+            border: 1px solid #ffe6ea;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(255, 71, 87, 0.7); }
+            70% { transform: scale(1.05); box-shadow: 0 0 0 15px rgba(255, 71, 87, 0); }
+            100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(255, 71, 87, 0); }
+        }
+
+        .step {
+            display: none;
+            animation: fadeIn 0.6s ease forwards;
+        }
+
+        .step.active { display: block; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .gallery-title {
+            font-family: 'Fredoka One', cursive;
+            font-size: 26px;
+            color: #ff4757;
+            margin-bottom: 5px;
+        }
+
+        .gallery-subtitle {
+            font-size: 14px;
+            color: #ff6b81;
+            margin-bottom: 10px;
+        }
+
+        .click-hint {
+            font-size: 12px;
+            color: #ff4757;
+            background: #ffe6ea;
+            padding: 6px 12px;
+            border-radius: 20px;
+            display: inline-block;
+            margin-bottom: 12px;
+            font-weight: 600;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-5px); }
+            60% { transform: translateY(-2px); }
+        }
+
+        .photo-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            margin-bottom: 15px;
+            max-height: 280px;
+            overflow-y: auto;
+            padding: 5px;
+        }
+
+        .photo-card {
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            background: #fff;
+            padding: 5px;
+            border: 1px solid #ffe6ea;
+            transition: transform 0.3s;
+            cursor: pointer;
+        }
+
+        .photo-card:hover { transform: scale(1.05); }
+
+        .photo-card img {
+            width: 100%;
+            height: 100px;
+            object-fit: cover;
+            border-radius: 8px;
+            display: block;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(8px);
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            padding: 20px;
+        }
+
+        .modal-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            max-width: 90%;
+            max-height: 85vh;
+        }
+
+        .modal.show {
+            display: flex;
+            opacity: 1;
+        }
+
+        .modal-img {
+            max-width: 100%;
+            max-height: 60vh;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            transform: scale(0.8);
+            transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: 3px solid #ffffff;
+            object-fit: contain;
+        }
+
+        .modal.show .modal-img { transform: scale(1); }
+
+        .modal-caption {
+            margin-top: 15px;
+            color: #ffffff;
+            font-size: 14px;
+            text-align: center;
+            line-height: 1.5;
+            background: rgba(255, 255, 255, 0.15);
+            padding: 12px 20px;
+            border-radius: 15px;
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            max-width: 100%;
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 20px;
+            right: 25px;
+            color: #ffffff;
+            font-size: 35px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .music-btn {
+            background: rgba(255, 255, 255, 0.9);
+            border: 2px solid #ff4757;
+            color: #ff4757;
+            padding: 8px 16px;
+            border-radius: 30px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 4px 10px rgba(255, 71, 87, 0.15);
+        }
+
+        .heart {
+            position: fixed;
+            font-size: 24px;
+            user-select: none;
+            pointer-events: none;
+            z-index: 100;
+            animation: floatUp 3s linear forwards;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0) scale(0.8) rotate(0deg); opacity: 1; }
+            50% { transform: translateY(-50vh) scale(1.2) rotate(180deg); opacity: 0.8; }
+            100% { transform: translateY(-100vh) scale(0.5) rotate(360deg); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card-container">
+        <!-- STEP 1: Pertanyaan -->
+        <div id="step1" class="step active">
+            <div class="gif-box">
+                <img src="https://media.tenor.com/2eufAfmDpFQAAAAM/peach-loves-goma-peach-and-goma.gif" alt="Cutest GIF">
+            </div>
+            <div class="title-text">Do you love me? 🥺❤️</div>
+            <div class="button-group">
+                <button class="btn btn-yes" onclick="goToStep(2)">Yes! 🥰</button>
+                <button class="btn btn-no" id="btn-no" onmouseover="moveNoButton()" onclick="moveNoButton()">No 😜</button>
+            </div>
+        </div>
+
+        <!-- STEP 2: Reaksi -->
+        <div id="step2" class="step">
+            <div class="gif-box">
+                <img src="https://media.tenor.com/DEAk7gMJ_8wAAAAM/peach-and-goma.gif" alt="Happy GIF">
+            </div>
+            <div class="title-text">Yeah I know it! 🥰💖✨</div>
+            <div class="sub-text">I love you so much more, my love! 💕</div>
+            <div class="button-group">
+                <button class="btn btn-next" onclick="goToStep(3)">Lihat Galeri Foto ❤️✨</button>
+            </div>
+        </div>
+
+        <!-- STEP 3: Galeri Foto -->
+        <div id="step3" class="step">
+            <div class="gallery-title">Happy Girlfriend Day! 🎉💖</div>
+            <div class="gallery-subtitle">My Love, thank you for being in my life ✨</div>
+
+            <div class="click-hint">💡 Klik fotonya untuk melihat pesan rahasia! ✨</div>
+
+            <div class="photo-grid">
+                <div class="photo-card" onclick="openFullscreen(this)" data-caption="Terima kasih ya sudah selalu ada di sampingku dalam kondisi apa pun. Kamu adalah kebahagiaanku ❤️">
+                    <img src="1.jpg" alt="Foto 1">
+                </div>
+                <div class="photo-card" onclick="openFullscreen(this)" data-caption="Setiap momen bersamamu selalu jadi kenangan terindah yang tak pernah ingin aku lupakan 🌸">
+                    <img src="5.jpg" alt="Foto 2">
+                </div>
+                <div class="photo-card" onclick="openFullscreen(this)" data-caption="Semoga hubungan kita selalu hangat, saling melengkapi, dan bahagia selamanya ✨">
+                    <img src="6.jpg" alt="Foto 3">
+                </div>
+                <div class="photo-card" onclick="openFullscreen(this)" data-caption="I love you so much, my favorite human! Semoga kita bisa terus tumbuh bersama 💕">
+                    <img src="3.jpg" alt="Foto 4">
+                </div>
+            </div>
+
+            <div class="button-group" style="margin-bottom: 10px;">
+                <button class="btn btn-next" onclick="goToStep(4)">Pesan Untukmu ❤️✨</button>
+            </div>
+
+            <button class="music-btn" onclick="toggleMusic()">
+                <span id="music-icon">🎵</span> <span id="music-status">Putar Musik Romantis</span>
+            </button>
+        </div>
+
+        <!-- STEP 4: Halaman Penutup -->
+        <div id="step4" class="step">
+            <div class="gif-box">
+                <img src="https://tenor.com/id/view/hug-gif-12885339540858795644.gif" alt="Warm Hug GIF">
+            </div>
+            <div class="title-text">Terima Kasih Ya, Sayang! ✨</div>
+            <div class="sub-text">
+                Terima kasih sudah menjadi pasangan terbaik, pendengar yang sabar, dan alasan di balik senyumku setiap hari. Tetap sama-sama terus ya! 🤍
+            </div>
+            <div class="closing-love-text">I Love You So Much! ❤️🥰✨</div>
+
+            <div class="button-group">
+                <button class="btn btn-restart" onclick="goToStep(1)">Ulangi dari Awal 🔄</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Fullscreen Image -->
+    <div id="image-modal" class="modal" onclick="closeFullscreen()">
+        <span class="close-btn">&times;</span>
+        <div class="modal-content" onclick="event.stopPropagation()">
+            <img class="modal-img" id="full-image" src="" alt="Fullscreen Photo">
+            <div class="modal-caption" id="caption-text"></div>
+        </div>
+    </div>
+
+    <audio id="romantic-music" loop>
+        <source src="bgm.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        function moveNoButton() {
+            const noBtn = document.getElementById('btn-no');
+            const randomX = (Math.random() - 0.5) * 180;
+            const randomY = (Math.random() - 0.5) * 180;
+            noBtn.style.transform = `translate(${randomX}px, ${randomY}px)`;
+        }
+
+        // Fungsi Navigasi Antar Step
+        function goToStep(stepNumber) {
+            createHearts(30);
+            
+            // Reset posisi tombol "No" jika kembali ke Step 1
+            if (stepNumber === 1) {
+                const noBtn = document.getElementById('btn-no');
+                if (noBtn) {
+                    noBtn.style.transform = 'none';
+                }
+            }
+
+            // Sembunyikan semua step
+            document.querySelectorAll('.step').forEach(step => {
+                step.classList.remove('active');
+            });
+
+            // Tampilkan step yang dituju
+            document.getElementById('step' + stepNumber).classList.add('active');
+
+            if (stepNumber === 2) {
+                playMusic();
+            }
+        }
+
+        function openFullscreen(cardElement) {
+            const imgSrc = cardElement.querySelector('img').src;
+            const caption = cardElement.getAttribute('data-caption');
+            
+            const modal = document.getElementById('image-modal');
+            const fullImage = document.getElementById('full-image');
+            const captionText = document.getElementById('caption-text');
+
+            fullImage.src = imgSrc;
+            captionText.innerText = caption;
+            modal.classList.add('show');
+        }
+
+        function closeFullscreen() {
+            const modal = document.getElementById('image-modal');
+            modal.classList.remove('show');
+        }
+
+        function createHearts(amount) {
+            const heartsArray = ['💖', '❤️', '💕', '💗', '✨', '🌸', '🥰'];
+            for (let i = 0; i < amount; i++) {
+                setTimeout(() => {
+                    const heart = document.createElement('div');
+                    heart.classList.add('heart');
+                    heart.innerText = heartsArray[Math.floor(Math.random() * heartsArray.length)];
+                    heart.style.left = Math.random() * 100 + 'vw';
+                    heart.style.bottom = '-20px';
+                    heart.style.fontSize = (Math.random() * 20 + 20) + 'px';
+                    heart.style.animationDuration = (Math.random() * 2 + 2) + 's';
+                    document.body.appendChild(heart);
+
+                    setTimeout(() => { heart.remove(); }, 4000);
+                }, i * 70);
+            }
+        }
+
+        const music = document.getElementById('romantic-music');
+        const musicStatus = document.getElementById('music-status');
+        const musicIcon = document.getElementById('music-icon');
+
+        function playMusic() {
+            music.play().then(() => {
+                musicIcon.innerText = '🎶';
+                musicStatus.innerText = 'Musik Sedang Diputar';
+            }).catch(e => { console.log("Autoplay diblokir browser."); });
+        }
+
+        function toggleMusic() {
+            if (music.paused) {
+                music.play();
+                musicIcon.innerText = '🎶';
+                musicStatus.innerText = 'Musik Sedang Diputar';
+            } else {
+                music.pause();
+                musicIcon.innerText = '🎵';
+                musicStatus.innerText = 'Putar Musik Romantis';
+            }
+        }
+    </script>
+</body>
+</html>
