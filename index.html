@@ -372,7 +372,7 @@
             </div>
 
             <button class="music-btn" onclick="toggleMusic()">
-                <span id="music-icon">🎵</span> <span id="music-status">Putar Musik Romantis</span>
+                <span id="music-icon">🎵</span> <span id="music-status">Paused</span>
             </button>
         </div>
 
@@ -482,7 +482,7 @@
         function playMusic() {
             music.play().then(() => {
                 musicIcon.innerText = '🎶';
-                musicStatus.innerText = 'Musik Sedang Diputar';
+                musicStatus.innerText = 'Play';
             }).catch(e => { console.log("Autoplay diblokir browser."); });
         }
 
